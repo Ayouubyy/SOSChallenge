@@ -1,0 +1,93 @@
+/* The thank-you letter: a sheet of cream paper with a folded corner and a heart seal. */
+.letter {
+  --paper: #fff7e3;
+  --fold: 26px;
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 380px;
+  margin: 26px auto 8px;
+  padding: 26px 22px 20px;
+  color: #2b2440;
+  /* The top left corner is cut, then folded over by ::before. */
+  background: linear-gradient(135deg, transparent calc(var(--fold) * 0.7071), var(--paper) 0) top left / 100% 100% no-repeat;
+  filter: drop-shadow(0 8px 14px rgb(14 8 104 / 0.14));
+  transform: rotate(-0.8deg);
+  animation: letter-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  inline-size: var(--fold);
+  block-size: var(--fold);
+  background: linear-gradient(135deg, transparent 50%, #ecd9ae 50%);
+  border-bottom-right-radius: 4px;
+}
+
+.letter-title {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--navy);
+  text-align: center;
+}
+
+.letter p {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.letter .letter-hello {
+  font-weight: 700;
+}
+
+.letter-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-block-start: 16px;
+}
+
+.letter .letter-sign {
+  margin: 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* The only rose on the sheet: the seal, next to the signature. */
+.letter-seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--rose);
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.28);
+  transform: rotate(8deg);
+}
+
+.letter .letter-note {
+  margin: 14px 0 0;
+  padding-block-start: 10px;
+  border-block-start: 2px dashed #e3d2a8;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #5b5470;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-0.8deg);
+  }
+}

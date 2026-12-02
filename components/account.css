@@ -1,0 +1,34 @@
+/* Optional account panel. It reuses the family card's look; only what is specific lives here. */
+.account {
+  margin-block-start: 20px;
+}
+
+.account-hello {
+  font-size: 1.25rem;
+}
+
+.account-hint {
+  margin: -4px 0 6px;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.account-show {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 48px;
+  font-size: 1rem;
+}
+
+.account-show input {
+  inline-size: 24px;
+  block-size: 24px;
+  accent-color: #0077cc;
+}
+
+.account-sure {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 8px;
+}

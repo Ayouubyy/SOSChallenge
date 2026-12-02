@@ -1,0 +1,11 @@
+# Netlify build settings. Secrets are never written here: they live in the project's environment variables.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Runs the Next.js server (pages and API routes) on Netlify instead of publishing the build as plain files.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
