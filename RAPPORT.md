@@ -1,6 +1,7 @@
 # Ticket de merci · وصل الشكر — Technical report
 
-Hackathon: Code for a Cause 1.0 (SOS SUP'COM). Live site: https://ticket-de-merci.netlify.app
+Hackathon: Code for a Cause 1.0 (SOS SUP'COM). Team: El Montakhab (Ayoub Said, Adem Ben Salah, Yessine Derouiche).
+Live site: https://ticket-de-merci.netlify.app · Demo video: `presentation/demo-video.mp4`
 
 **This is a hackathon prototype. It is not the official website of SOS Villages d'Enfants Tunisie.** The official site is [sosve.tn](https://www.sosve.tn).
 

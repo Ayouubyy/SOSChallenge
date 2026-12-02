@@ -1,6 +1,6 @@
 # Ticket de merci · وصل الشكر
 
-Hackathon prototype for **Code for a Cause 1.0** (SOS SUP'COM).
+Hackathon prototype for **Code for a Cause 1.0** (SOS SUP'COM), by team **El Montakhab**: Ayoub Said, Adem Ben Salah, Yessine Derouiche.
 **This is not the official website of SOS Villages d'Enfants Tunisie.** The official site is [sosve.tn](https://www.sosve.tn).
 
 A donor who added a dinar at the supermarket checkout takes a photo of the receipt. The app finds the

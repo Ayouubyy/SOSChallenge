@@ -1,6 +1,8 @@
 # Ticket de merci · وصل الشكر — speaker script
 
-Two presenters: **Speaker A** and **Speaker B**. They alternate slide by slide.
+Team **El Montakhab**: Ayoub Said, Adem Ben Salah, Yessine Derouiche.
+
+Two presenters, Adem Ben Salah and Yessine Derouiche: **Speaker A** and **Speaker B** (decide between you who is which). They alternate slide by slide.
 Talk: about 4 minutes. Live demo: 60 to 90 seconds. Total: about 5 and a half minutes.
 
 Deck controls: `→` or `space` or a tap = next slide. `←` = back. `F` = full screen. `Home` = first slide.
@@ -10,7 +12,7 @@ Whoever is not speaking presses the key.
 
 ## Before you go on stage
 
-- The public URL is already on the last slide: ticket-de-merci.netlify.app. Put the team names there too.
+- The public URL is already on the last slide: ticket-de-merci.netlify.app. The team name and the members are there too.
 - Test receipts for the demo are in `demo-receipts/`. Each one works once on the live site, so keep them unscanned until you are on stage.
 - Replace the "logo SOS" plates with the official logo file if you have it. Do not redraw it.
 - Open the deck in full screen on slide 1. Reload it once so the first ticket prints when you start.
@@ -40,7 +42,7 @@ Whoever is not speaking presses the key.
 
 *Let the ticket finish printing before you speak.*
 
-> Good morning. We are [team name]. This is "Ticket de merci". In Arabic, "wasl esh-shokr".
+> Good morning. We are El Montakhab. This is "Ticket de merci". In Arabic, "wasl esh-shokr".
 > One sentence: your dinar has arrived, and here is your thank-you receipt.
 > This is a hackathon prototype. It is not the official SOS site.
 
