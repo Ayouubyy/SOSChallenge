@@ -328,6 +328,46 @@ b,strong{font-weight:700}
 .s11 .ticket__item{height:150px}
 .s11 .ticket__item .ico{width:240px;height:144px}
 
+/* ---------- 12 · from photo to thank-you, 13 · security (backup slides for questions) ---------- */
+.s12 .h1,.s13 .h1{font-size:72px}
+.sys{margin-top:52px;display:grid;grid-template-columns:400px 110px 1fr 110px 500px;align-items:center}
+.sys>svg{width:110px;height:30px;display:block}
+.sys>svg.fork{height:200px}
+.sys__pair{display:grid;gap:16px}
+.sys__pair .node{height:92px;padding:0 22px;display:grid;align-content:center;font-size:27px}
+.sys__pair .node small{margin-top:2px}
+.path{list-style:none;margin-top:60px;display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr 64px 1fr 64px 1fr;align-items:stretch}
+.path--4{grid-template-columns:1fr 64px 1fr 64px 1fr 64px 1fr;margin-top:72px}
+.path__arrow{display:grid;place-items:center}
+.path__arrow svg{width:64px;height:30px;display:block}
+.is-active .path>*{animation:rise .7s var(--ease) both;animation-delay:calc(.2s + var(--i,0)*.14s)}
+.step{background:var(--paper);border-radius:16px;padding:20px 18px 22px;box-shadow:0 16px 28px rgba(14,8,104,.13);text-align:center}
+.step .num,.step .ico{margin:0 auto 10px}
+.step .ico{width:52px;height:52px}
+.step b{display:block;font-weight:900;font-size:29px;line-height:1.2;color:var(--navy);text-wrap:balance}
+.step small{display:block;font-size:22px;line-height:1.35;color:var(--ink);margin-top:8px;text-wrap:balance}
+.step--end{background:var(--cyan)}
+.step--end .num{background:var(--navy);color:#fff}
+.step--end small{color:var(--navy)}
+.step--core{background:var(--navy)}
+.step--core b{color:#fff}
+.step--core small{color:var(--on-navy)}
+.alt{display:grid;grid-template-columns:1fr 560px 1fr;align-items:center}
+.alt__down{grid-column:2;justify-self:center;width:30px;height:52px;display:block;margin:4px 0}
+.alt__box{border:3px dashed var(--navy-line);border-radius:16px;padding:14px 22px 17px;font-size:24px;line-height:1.35;color:var(--ink);text-align:center}
+.alt__box b{display:block;font-weight:900;font-size:28px;line-height:1.25;color:var(--navy)}
+.alt>.alt__box{grid-column:2}
+.alt__next{grid-column:3;display:flex;align-items:center}
+.alt__next svg{width:64px;height:30px;flex:none}
+.alt__next .alt__box{flex:1}
+.s13 .step{padding:26px 22px 28px}
+.s13 .step b{font-size:34px;margin-bottom:6px}
+.s13 .step small{font-size:24px;margin-top:10px;padding-top:10px;border-top:2px dashed var(--navy-line)}
+.s13 .step--core small{border-color:rgba(220,230,251,.32)}
+.guards{margin-top:64px;padding-top:36px;border-top:3px dashed var(--navy-line);display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.guards li{position:relative}
+.guards li::before{content:"";position:absolute;left:50%;top:-39px;height:36px;border-left:3px dashed var(--navy-line)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .share{opacity:1;transform:none}
@@ -850,9 +890,69 @@ b,strong{font-weight:700}
     </div>
   </section>
 
+  <!-- ================= 12 · FROM PHOTO TO THANK-YOU (backup slide for questions) ================= -->
+  <section class="slide s12" data-theme="light" aria-label="Architecture and how a receipt is read">
+    <h2 class="h1">From photo to thank-you.</h2>
+    <div class="sys">
+      <div class="node">Phone<small>camera · FR / <span lang="ar" dir="rtl">ع</span></small></div>
+      <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+      <div class="node node--core">Next.js on Netlify<small>pages + API · the keys stay here</small></div>
+      <svg class="fork" viewBox="0 0 110 200" aria-hidden="true">
+        <g fill="none" stroke="#0E0868" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 100 H26 C56 100 44 46 86 46" stroke-dasharray="1 13"/>
+          <path d="M4 100 H26 C56 100 44 154 86 154" stroke-dasharray="1 13"/>
+          <path d="M88 36 L104 46 L88 56"/>
+          <path d="M88 144 L104 154 L88 164"/>
+        </g>
+      </svg>
+      <div class="sys__pair">
+        <div class="node">Gemini API<small>reads the photo</small></div>
+        <div class="node">Supabase<small>amounts + fingerprints</small></div>
+      </div>
+    </div>
+    <ol class="path">
+      <li class="step" style="--i:0"><span class="num">1</span><b>Photo checked</b><small>4 MB max · real image only</small></li>
+      <li class="path__arrow" style="--i:1" aria-hidden="true"><svg><use href="#i-arrow"/></svg></li>
+      <li class="step" style="--i:1"><span class="num">2</span><b>Several models read it</b><small>side by side, line by line</small></li>
+      <li class="path__arrow" style="--i:2" aria-hidden="true"><svg><use href="#i-arrow"/></svg></li>
+      <li class="step" style="--i:2"><span class="num">3</span><b>Sums verified</b><small>the lines must add up to the TOTAL</small></li>
+      <li class="path__arrow" style="--i:3" aria-hidden="true"><svg><use href="#i-arrow"/></svg></li>
+      <li class="step" style="--i:3"><span class="num">4</span><b>Fingerprint checked</b><small>one receipt, one thank-you</small></li>
+      <li class="path__arrow" style="--i:4" aria-hidden="true"><svg><use href="#i-arrow"/></svg></li>
+      <li class="step step--end" style="--i:4"><span class="num">5</span><b>Thank-you ticket</b><small>printed on the phone</small></li>
+    </ol>
+    <div class="alt">
+      <svg class="alt__down" viewBox="0 0 30 64" aria-hidden="true"><path d="M15 4 V50" fill="none" stroke="#0E0868" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><path d="M5 44 L15 60 L25 44" fill="none" stroke="#0E0868" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="alt__box"><b>Not proven?</b>Read again, turned +10° · −10° · 90°</p>
+      <div class="alt__next">
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        <p class="alt__box"><b>Still not proven?</b>New photo. Never a guess.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 13 · SECURITY (backup slide for questions) ================= -->
+  <section class="slide s13" data-theme="light" aria-label="Security at every step">
+    <h2 class="h1">Security at every step.</h2>
+    <ol class="path path--4">
+      <li class="step" style="--i:0"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>Every request</b><small>Same-origin only</small><small>Rate limits</small><small>Security headers</small></li>
+      <li class="path__arrow" style="--i:1" aria-hidden="true"><svg><use href="#i-arrow"/></svg></li>
+      <li class="step" style="--i:1"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>The photo</b><small>Size and type checked</small><small>Never stored</small><small>Its text is data, never orders</small></li>
+      <li class="path__arrow" style="--i:2" aria-hidden="true"><svg><use href="#i-arrow"/></svg></li>
+      <li class="step" style="--i:2"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>The reading</b><small>The AI answer is untrusted</small><small>Proven by the receipt's sums</small><small>No proof, no thank-you</small></li>
+      <li class="path__arrow" style="--i:3" aria-hidden="true"><svg><use href="#i-arrow"/></svg></li>
+      <li class="step step--core" style="--i:3"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>The database</b><small>Tables closed to every key</small><small>Functions + a gate secret</small><small>One fingerprint per receipt</small></li>
+    </ol>
+    <ul class="guards">
+      <li class="alt__box"><b>Secrets</b>On the server only, never in the browser</li>
+      <li class="alt__box"><b>Accounts, optional</b>No e-mail · scrypt hash · HttpOnly session</li>
+      <li class="alt__box"><b>Help chat</b>sosve.tn facts only · answers filtered</li>
+    </ul>
+  </section>
+
   <footer class="footer">
     <span>Hackathon prototype — not the official SOS Villages d'Enfants Tunisie site</span>
-    <span class="footer__r"><span>Ticket de merci · <span lang="ar" dir="rtl">وصل الشكر</span></span><b id="count" aria-live="polite">1 / 11</b></span>
+    <span class="footer__r"><span>Ticket de merci · <span lang="ar" dir="rtl">وصل الشكر</span></span><b id="count" aria-live="polite">1 / 13</b></span>
   </footer>
 </main>
 

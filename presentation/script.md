@@ -12,7 +12,8 @@ Whoever is not speaking presses the key.
 
 ## Before you go on stage
 
-- The public URL is already on the last slide: ticket-de-merci.netlify.app. The team name and the members are there too.
+- The public URL is already on slide 11: ticket-de-merci.netlify.app. The team name and the members are there too.
+- Slides 12 and 13 are backup slides for questions (architecture and security). They are not part of the talk.
 - Test receipts for the demo are in `demo-receipts/`. Each one works once on the live site, so keep them unscanned until you are on stage.
 - Replace the "logo SOS" plates with the official logo file if you have it. Do not redraw it.
 - Open the deck in full screen on slide 1. Reload it once so the first ticket prints when you start.
@@ -115,6 +116,22 @@ Whoever is not speaking presses the key.
 Intro (10 seconds):
 
 > Now let us show you. The site is live at this address.
+
+### Slides 12 and 13 — backup for questions (not part of the talk)
+
+Press `End` to jump to slide 13, then `←` for slide 12. Show them only if a judge asks.
+
+**Slide 12, "From photo to thank-you."** For "how does it work?" or "what if the AI is wrong?":
+
+> The phone sends the photo to our server on Netlify. The server asks Gemini to read it, and keeps amounts and fingerprints in Supabase.
+> Five steps. The photo is checked. Several models read it side by side. The server verifies that the lines add up to the total. The fingerprint confirms the receipt is new. Then the ticket prints.
+> If the sums do not prove the reading, the photo is read again, turned. If it is still not proven, we ask for a new photo. We never guess.
+
+**Slide 13, "Security at every step."** For any security question:
+
+> Every request must come from our own pages, and it is rate limited. The photo is checked and never stored.
+> The model's answer is treated as untrusted: the receipt's own sums must prove it. The database tables are closed to every key; the server goes through a few functions that need a secret.
+> Secrets stay on the server. An account is optional, with no e-mail and a scrypt hash. The chat only uses facts from sosve.tn.
 
 ---
 
