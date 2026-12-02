@@ -3,6 +3,8 @@
 Hackathon prototype for **Code for a Cause 1.0** (SOS SUP'COM), by team **El Montakhab**: Ayoub Said, Adem Ben Salah, Yessine Derouiche.
 **This is not the official website of SOS Villages d'Enfants Tunisie.** The official site is [sosve.tn](https://www.sosve.tn).
 
+**Live site:** https://ticket-de-merci.netlify.app
+
 A donor who added a dinar at the supermarket checkout takes a photo of the receipt. The app finds the
 "Don volontaire SOS" line, prints a thank-you ticket adapted to the amount, and shows the bus that all
 donors fill together. The site only thanks: there is no payment, no donation form and no "donate" button.
