@@ -29,17 +29,17 @@ const squash = (s: string) => s.replace(/\s+/g, " ").trim().toUpperCase();
 
 /**
  * The line total, printed last on a transcribed line: "1 DON VOLONTAI 1.000 1.000" gives 1000 millimes.
- * When the line also shows a unit price, quantity times unit price must give that total: this catches
- * a total picked from a neighbouring row on a tilted photo. NaN means the line contradicts itself or has no amount.
+ * When the line also shows a unit price, the total must be a whole number of unit prices: this catches
+ * a total picked from a neighbouring row on a tilted photo. The first column is not trusted as a quantity,
+ * because some tills leave "1" there and show a quantity only through the total ("1 MINI SCHNECK 0.550 1.100").
+ * NaN means the line contradicts itself or has no amount.
  */
 function amountOnLine(line: string): number {
   const amounts = [...line.matchAll(/(\d{1,4})[.,](\d{3})(?!\d)/g)].map((m) => parseInt(m[1], 10) * 1000 + parseInt(m[2], 10));
   if (amounts.length >= 2) {
     const total = amounts[amounts.length - 1];
     const unit = amounts[amounts.length - 2];
-    const qty = line.match(/^\s*(\d{1,3})\s+\D/);
     if (unit <= 0) return NaN;
-    if (qty) return parseInt(qty[1], 10) * unit === total ? total : NaN;
     return total % unit === 0 ? total : NaN;
   }
   if (amounts.length === 1) return amounts[0];
@@ -61,6 +61,11 @@ function lastAmount(line: string): number | null {
   return discount ? -value : value;
 }
 
+// Under an item sold by weight the till prints a detail such as "0.178kg x 21.000 /kg" (or "2 x 0.550"
+// under an item bought twice). It repeats a unit price and is not an item, so it is left out of the sum.
+const DETAIL =
+  /\d+(?:[.,]\d+)?\s*(?:kg|g|l|cl|ml)\s*[x×*]\s*\d+(?:[.,]\d+)?\s*(?:\/\s*(?:kg|g|l|cl|ml))?|^\s*\d+(?:[.,]\d+)?\s*[x×*]\s*\d+(?:[.,]\d+)?\s*$/i;
+
 /**
  * True when the item lines printed above the total add up to that total. The transcription is then
  * anchored to the receipt's own arithmetic: a line counted twice, skipped, or paired with the wrong
@@ -76,8 +81,9 @@ function addsUp(lines: string[], totalField: number | null): boolean {
   let sum = 0;
   let items = 0;
   for (let i = at - 1; i >= 0; i--) {
-    if (!/[\p{L}\d]/u.test(lines[i])) continue; // a rule of dashes
-    const amount = lastAmount(lines[i]);
+    const text = lines[i].replace(DETAIL, " ");
+    if (!/[\p{L}\d]/u.test(text)) continue; // a rule of dashes, or nothing but a weight detail
+    const amount = lastAmount(text);
     if (amount === null) break; // the header starts here
     sum += amount;
     items++;
@@ -128,7 +134,8 @@ function judge(reading: ReceiptReading | null): Verdict {
 const TURNS = [10, -10, 90];
 
 type Round = { verdict: Verdict | null; seen: Verdict[]; answered: number };
-type Look = { family: string; reading: Promise<ReceiptReading | null> };
+// One reading of the photo, with the kind of model that gave it. Null when no model answered.
+type Look = Promise<{ family: string; reading: ReceiptReading } | null>;
 
 // The two "lite" models are close relatives and make the same mistakes: they count as one opinion.
 const familyOf = (model: string) => (model.includes("lite") ? "lite" : model);
@@ -149,9 +156,10 @@ function settle(looks: Look[]): Promise<Round> {
       if (--pending <= 0) resolve({ verdict: null, seen, answered });
     };
     if (!pending) resolve({ verdict: null, seen, answered });
-    for (const { family, reading: look } of looks) {
-      look.then((reading) => {
-        if (!reading) return done();
+    for (const look of looks) {
+      look.then((got) => {
+        if (!got) return done();
+        const { family, reading } = got;
         answered++;
         const v = judge(reading);
         const twin = seen.some(
@@ -234,20 +242,30 @@ export async function POST(req: Request) {
       });
     }
   });
-  const turnedLooks = TURNS.map((degrees, i): Look => {
-    const model = models[i % models.length];
-    const reading = wantTurn.then(async (yes) => {
-      const image = yes ? await rotated(buf, degrees) : null;
-      return image ? readReceipt(image, "image/jpeg", model, stop.signal) : null;
-    });
-    return { family: familyOf(model), reading };
+  const turnedLooks = TURNS.map(async (degrees, i): Promise<Awaited<Look>> => {
+    if (!(await wantTurn)) return null;
+    const image = await rotated(buf, degrees);
+    if (!image) return null;
+    // Each turn is given to one model. A model that is out of quota answers nothing, and at once: the
+    // next model is then asked, so the quarter turn (the only look that sets a sideways photo upright)
+    // is never lost. A model that is merely slow is not replaced, to keep the wait short.
+    for (let k = 0; k < models.length; k++) {
+      const model = models[(i + k) % models.length];
+      const reading = await readReceipt(image, "image/jpeg", model, stop.signal);
+      if (reading) return { family: familyOf(model), reading };
+      if (stop.signal.aborted || Date.now() - t0 > 8_000) break;
+    }
+    return null;
   });
-  const round = await settle([...models.map((m, i): Look => ({ family: familyOf(m), reading: straight[i] })), ...turnedLooks]);
+  const straightLooks = models.map((m, i): Look => straight[i].then((reading) => (reading ? { family: familyOf(m), reading } : null)));
+  const round = await settle([...straightLooks, ...turnedLooks]);
   stop.abort(); // the readings still running are no longer needed
 
   // Local testing only: read the photo and report what was found, without recording anything.
   if (process.env.NODE_ENV !== "production" && form.get("dry") === "1") {
     const v = round.verdict;
+    // What each model transcribed from the unturned photo, for the readings that have come back.
+    const peek = await Promise.all(straight.map((p) => Promise.race([p, Promise.resolve(undefined)])));
     return json({
       dry: true,
       ms: Date.now() - t0,
@@ -256,6 +274,10 @@ export async function POST(req: Request) {
       result: v ? (v.kind === "ok" ? v.amount : v.kind === "stop" ? v.status : "doubt") : "none",
       proven: v?.kind === "ok" ? v.anchored : null,
       ticket: v?.kind === "ok" ? [v.reading.ticket_number, v.reading.date, v.total] : null,
+      seen: round.seen.map((s) => (s.kind === "ok" ? `ok ${s.amount} ${s.anchored ? "proven" : "unproven"}` : s.kind === "stop" ? s.status : "doubt")),
+      readings: peek.map((r) =>
+        r ? { lines: r.lines, gift: r.donation_lines, amount: r.donation_amount, total: r.total_amount } : r === null ? "no answer" : "pending",
+      ),
     });
   }
 

@@ -51,6 +51,12 @@ async function ask(model: string, body: Record<string, unknown>, timeoutMs: numb
         console.error("gemini", model, 429, `key ${i + 1}/${keys.length}`);
         continue;
       }
+      if (res.status === 503 || res.status === 500) {
+        // The model is overloaded for a moment: after a short pause, the next key asks again.
+        console.error("gemini", model, res.status);
+        await new Promise((r) => setTimeout(r, 500));
+        continue;
+      }
       if (!res.ok) {
         console.error("gemini", model, res.status);
         return null;

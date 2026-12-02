@@ -44,15 +44,16 @@ Stack: Next.js 16, React 19, TypeScript, `@supabase/supabase-js`. Keys are read 
 1. The upload is checked: 4 MB at most, and the first bytes must be JPEG, PNG or WebP.
 2. Several Gemini models read the photo side by side (`temperature: 0`, JSON schema). Each transcribes the printed lines first, then fills the fields from those lines.
 3. The server judges each answer as untrusted input (`judge` in `app/api/scan/route.ts`):
-   - on each line, quantity × unit price must give the line total;
+   - on each line, the line total must be a whole number of unit prices;
+   - the detail printed under an item sold by weight ("0.178kg x 21.000 /kg") is not counted as an item;
    - the donation lines must add up to the amount the model announced;
    - the amount must be between 1 DT and 1 000 DT and smaller than the receipt total;
    - a reading is "proven" when the item lines add up to the printed TOTAL.
 4. The first proven reading wins. An unproven amount is accepted only when two different kinds of model found the same amount (the two "lite" models count as one opinion).
-5. If a gift is seen but not proven, the same photo is read again turned +10°, −10° and 90° (with `sharp`).
+5. If a gift is seen but not proven, the same photo is read again turned +10°, −10° and 90° (with `sharp`). If the model given a turn is out of quota, the next model reads it.
 6. If nothing proves itself, the donor is asked for a new photo. Nobody is thanked on a guess.
 
-Measured on 2 December 2026: 16 test photos (6 real phone photos of one real receipt at different angles, 4 hard drawn cases, 6 demo receipts). All 16 were read correctly, in roughly 2 to 4 seconds each.
+Measured on 2 December 2026: 18 test photos (7 real phone photos of two real receipts, 5 hard drawn cases, 6 demo receipts). All 18 were read correctly, in roughly 2 to 5 seconds each.
 
 ## 4. Security and privacy
 
@@ -81,7 +82,7 @@ Measured on 2 December 2026: 16 test photos (6 real phone photos of one real rec
 - No Content-Security-Policy header yet.
 - Demo data is invented and labelled "démo": the objects a gift "buys", the 5 000 DT goal and the starting level of the bus.
 - The "kind word" a donor chooses is not sent anywhere.
-- Tested on one real receipt layout plus drawn receipts. Other tills need more real samples.
+- Tested on two real receipts from one supermarket chain, plus drawn receipts. Other tills need more real samples.
 
 ## 7. Declared reuse
 
@@ -120,10 +121,10 @@ On the bus page: a school bus fills as gifts are added, and items unlock at 25, 
 The model's answer is never trusted on its word. It must agree with the receipt's own arithmetic, or two different kinds of model must find the same amount. Otherwise the donor is asked for a new photo.
 
 **7. Does it work on a tilted or upside-down photo?**
-Yes. When a reading cannot be proven, the same photo is read again turned +10°, −10° and 90°. Our 16 test photos, including 6 real phone photos at different angles, were all read correctly.
+Yes. When a reading cannot be proven, the same photo is read again turned +10°, −10° and 90°. Our 18 test photos, including 7 real phone photos, were all read correctly.
 
 **8. How long does a scan take?**
-Roughly 2 to 4 seconds in our tests. The models run side by side and the first proven reading ends the wait.
+Roughly 2 to 5 seconds in our tests. The models run side by side and the first proven reading ends the wait.
 
 ### Security
 

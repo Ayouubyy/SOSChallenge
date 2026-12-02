@@ -43,8 +43,9 @@ donors fill together. The site only thanks: there is no payment, no donation for
 - Keys stay on the server. The database tables are closed to every key (row level security, no policy). The server reaches
   them only through a few functions, and each call must present a gate secret that exists only in the server's environment.
 - Real tills cut the label short ("DON VOLONTAI") and print one line per dinar given: every donation line is counted and added up.
-- A reading is trusted at once only when it agrees with itself: quantity times unit price gives each line total, the donation
-  lines add up to the amount, and the item lines add up to the receipt's total. To keep the wait short, several Gemini models
+- A reading is trusted at once only when it agrees with itself: each line total is a whole number of unit prices, the donation
+  lines add up to the amount, and the item lines add up to the receipt's total (the weight detail printed under an item
+  sold by the kilo is not counted as an item). To keep the wait short, several Gemini models
   read the photo side by side and the first reading that proves itself wins. If a gift is seen but not proven, the same photo
   is read again turned a few degrees and by a quarter turn. An unproven amount is accepted only when two different kinds of
   model agree on it. If no reading proves itself, the person is asked for a new photo.
