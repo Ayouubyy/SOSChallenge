@@ -328,7 +328,17 @@ b,strong{font-weight:700}
 .s11 .ticket__item{height:150px}
 .s11 .ticket__item .ico{width:240px;height:144px}
 
-/* ---------- 12 · from photo to thank-you, 13 · security (backup slides for questions) ---------- */
+/* ---------- 12 · thank you ---------- */
+.sthanks{display:grid;place-items:center;padding-top:64px}
+.sthanks .ticket{width:900px;padding:40px 56px 66px}
+.sthanks .ticket__brand{font-size:30px}
+.sthanks .ticket__brand [lang=ar]{font-size:34px}
+.sthanks .ticket__merci{font-size:128px;line-height:1.35;white-space:nowrap}
+.sthanks .ticket__msg{font-size:44px;margin:4px 0 6px}
+.sthanks .row{font-size:28px;line-height:1.75}
+.sthanks .row>:first-child{color:var(--navy-soft)}
+
+/* ---------- 13 · from photo to thank-you, 14 · security (backup slides for questions) ---------- */
 .s12 .h1,.s13 .h1{font-size:72px}
 .sys{margin-top:52px;display:grid;grid-template-columns:400px 110px 1fr 110px 500px;align-items:center}
 .sys>svg{width:110px;height:30px;display:block}
@@ -890,7 +900,28 @@ b,strong{font-weight:700}
     </div>
   </section>
 
-  <!-- ================= 12 · FROM PHOTO TO THANK-YOU (backup slide for questions) ================= -->
+  <!-- ================= 12 · THANK YOU (the close, after the live demo) ================= -->
+  <section class="slide sthanks" data-theme="light" aria-label="Thank you">
+    <div class="printer">
+      <div class="printer__body"></div>
+      <div class="printer__feed">
+        <div class="paper print">
+          <div class="ticket">
+            <div class="ticket__brand"><span>TICKET DE MERCI</span><span lang="ar" dir="rtl">وصل الشكر</span></div>
+            <hr class="rule">
+            <h2 class="ticket__merci">Merci · <span lang="ar" dir="rtl">شكرا</span></h2>
+            <p class="ticket__msg">One dinar, one receipt, one thank-you.</p>
+            <hr class="rule">
+            <div class="row"><span>Team</span><span>El Montakhab</span></div>
+            <div class="row"><span>Members</span><span>Ayoub Said · Adem Ben Salah · Yessine Derouiche</span></div>
+            <div class="row"><span>Live</span><span>ticket-de-merci.netlify.app</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 13 · FROM PHOTO TO THANK-YOU (backup slide for questions; its classes are named s12) ================= -->
   <section class="slide s12" data-theme="light" aria-label="Architecture and how a receipt is read">
     <h2 class="h1">From photo to thank-you.</h2>
     <div class="sys">
@@ -931,7 +962,7 @@ b,strong{font-weight:700}
     </div>
   </section>
 
-  <!-- ================= 13 · SECURITY (backup slide for questions) ================= -->
+  <!-- ================= 14 · SECURITY (backup slide for questions; its classes are named s13) ================= -->
   <section class="slide s13" data-theme="light" aria-label="Security at every step">
     <h2 class="h1">Security at every step.</h2>
     <ol class="path path--4">
@@ -952,7 +983,7 @@ b,strong{font-weight:700}
 
   <footer class="footer">
     <span>Hackathon prototype — not the official SOS Villages d'Enfants Tunisie site</span>
-    <span class="footer__r"><span>Ticket de merci · <span lang="ar" dir="rtl">وصل الشكر</span></span><b id="count" aria-live="polite">1 / 13</b></span>
+    <span class="footer__r"><span>Ticket de merci · <span lang="ar" dir="rtl">وصل الشكر</span></span><b id="count" aria-live="polite">1 / 14</b></span>
   </footer>
 </main>
 

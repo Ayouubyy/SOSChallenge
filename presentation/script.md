@@ -13,7 +13,8 @@ Whoever is not speaking presses the key.
 ## Before you go on stage
 
 - The public URL is already on slide 11: ticket-de-merci.netlify.app. The team name and the members are there too.
-- Slides 12 and 13 are backup slides for questions (architecture and security). They are not part of the talk.
+- Slide 12 is the thank-you slide: press `→` after the live demo and say the close on it.
+- Slides 13 and 14 are backup slides for questions (architecture and security). They are not part of the talk.
 - Test receipts for the demo are in `demo-receipts/`. Each one works once on the live site, so keep them unscanned until you are on stage.
 - Replace the "logo SOS" plates with the official logo file if you have it. Do not redraw it.
 - Open the deck in full screen on slide 1. Reload it once so the first ticket prints when you start.
@@ -117,17 +118,21 @@ Intro (10 seconds):
 
 > Now let us show you. The site is live at this address.
 
-### Slides 12 and 13 — backup for questions (not part of the talk)
+### Slide 12 — Thank you (the close, after the live demo)
 
-Press `End` to jump to slide 13, then `←` for slide 12. Show them only if a judge asks.
+Press `→` when the demo is over. The thank-you ticket prints with the team's names. Say the close on this slide (see the demo block below).
 
-**Slide 12, "From photo to thank-you."** For "how does it work?" or "what if the AI is wrong?":
+### Slides 13 and 14 — backup for questions (not part of the talk)
+
+Press `→` from the thank-you slide for slide 13, and again for slide 14. Show them only if a judge asks.
+
+**Slide 13, "From photo to thank-you."** For "how does it work?" or "what if the AI is wrong?":
 
 > The phone sends the photo to our server on Netlify. The server asks Gemini to read it, and keeps amounts and fingerprints in Supabase.
 > Five steps. The photo is checked. Several models read it side by side. The server verifies that the lines add up to the total. The fingerprint confirms the receipt is new. Then the ticket prints.
 > If the sums do not prove the reading, the photo is read again, turned. If it is still not proven, we ask for a new photo. We never guess.
 
-**Slide 13, "Security at every step."** For any security question:
+**Slide 14, "Security at every step."** For any security question:
 
 > Every request must come from our own pages, and it is rate limited. The photo is checked and never stored.
 > The model's answer is treated as untrusted: the receipt's own sums must prove it. The database tables are closed to every key; the server goes through a few functions that need a secret.
@@ -151,7 +156,7 @@ Speaker B does the steps. Speaker A says the lines. Show the phone to the judges
 | 8 | Scans **the same receipt again**. | "Now we try to cheat and scan the same receipt again." |
 | 9 | Shows the refusal message. | "It is refused. This receipt was already thanked." |
 
-Close (Speaker A, 10 seconds):
+Close (Speaker A, 10 seconds, on slide 12, the thank-you ticket):
 
 > One dinar, one receipt, one thank-you. Merci. Shokran.
 
